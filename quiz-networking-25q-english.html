@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Quiz — Networking & Internet Basics | XI TKJT</title>
+<meta name="description" content="25 practice questions — Networking & Internet Basics, Grade XI TKJT"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --blue:#1a56db;--blue-dk:#1239a0;--blue-lt:#e8f0fe;
+  --teal:#0e9f6e;--teal-lt:#def7ec;--teal-dk:#065f46;
+  --purple:#7e3af2;--purple-lt:#edebfe;--purple-dk:#4c1d95;
+  --amber:#d97706;--amber-lt:#fef3c7;--amber-dk:#92400e;
+  --coral:#e3522f;--coral-lt:#fde8d8;--coral-dk:#7c2d12;
+  --green:#057a55;--green-lt:#def7ec;
+  --red:#e02424;--red-lt:#fde8e8;
+  --g50:#f9fafb;--g100:#f3f4f6;--g200:#e5e7eb;
+  --g300:#d1d5db;--g400:#9ca3af;--g500:#6b7280;
+  --g700:#374151;--g900:#111827;
+  --font:'Plus Jakarta Sans',sans-serif;
+  --mono:'Space Mono',monospace;
+  --r:10px;--rl:14px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--g50);color:var(--g900);min-height:100vh;-webkit-font-smoothing:antialiased}
+
+.topbar{background:var(--blue);height:52px;padding:0 1rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.tb-brand{display:flex;align-items:center;gap:10px;color:#fff}
+.tb-icon{width:30px;height:30px;background:rgba(255,255,255,.18);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px}
+.tb-title{font-size:14px;font-weight:700;letter-spacing:-.01em}
+.tb-right{text-align:right;font-size:11px;color:rgba(255,255,255,.72);line-height:1.45}
+
+.wrap{max-width:700px;margin:0 auto;padding:1rem 1rem 4rem}
+
+.pcard{background:#fff;border:1px solid var(--g200);border-radius:var(--rl);padding:1rem 1.25rem;margin-bottom:1rem}
+.ptop{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.ptop span{font-size:12px;color:var(--g500)}
+.ptop strong{font-size:13px;font-family:var(--mono);color:var(--g900)}
+.ptrack{height:6px;background:var(--g200);border-radius:99px;overflow:hidden}
+.pfill{height:6px;background:var(--blue);border-radius:99px;transition:width .4s;width:0%}
+.srow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.sbox{background:var(--g50);border:1px solid var(--g200);border-radius:var(--r);padding:10px 6px;text-align:center}
+.sval{font-size:22px;font-weight:700;font-family:var(--mono)}
+.slbl{font-size:10px;color:var(--g500);margin-top:2px;text-transform:uppercase;letter-spacing:.05em}
+
+.qnav-wrap{background:#fff;border:1px solid var(--g200);border-radius:var(--rl);padding:.75rem 1rem;margin-bottom:1rem}
+.qnav-lbl{font-size:10px;color:var(--g500);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;font-weight:600}
+.qnav-grid{display:flex;flex-wrap:wrap;gap:5px}
+.qnb{width:34px;height:34px;border-radius:8px;border:1px solid var(--g300);background:transparent;font-size:12px;font-family:var(--mono);color:var(--g500);cursor:pointer;transition:all .15s}
+.qnb:hover{border-color:var(--blue);color:var(--blue)}
+.qnb.cur{background:var(--blue);color:#fff;border-color:var(--blue)}
+.qnb.ok{background:var(--green-lt);color:var(--green);border-color:var(--teal)}
+.qnb.no{background:var(--red-lt);color:var(--red);border-color:var(--red)}
+
+.qcard{background:#fff;border:1px solid var(--g200);border-radius:var(--rl);padding:1.25rem;margin-bottom:.75rem}
+.qcard.locked{pointer-events:none}
+.stag{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;padding:3px 9px;border-radius:99px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.05em}
+.t-blue{background:var(--blue-lt);color:var(--blue-dk)}
+.t-teal{background:var(--teal-lt);color:var(--teal-dk)}
+.t-purple{background:var(--purple-lt);color:var(--purple-dk)}
+.t-amber{background:var(--amber-lt);color:var(--amber-dk)}
+.qmeta{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.qnum{font-size:11px;color:var(--g400);font-family:var(--mono)}
+.qtype{font-size:10px;color:var(--g400);font-style:italic}
+.qtext{font-size:14px;line-height:1.72;color:var(--g700);margin-bottom:1rem}
+.qtext em{color:var(--g900);font-style:italic}
+.qtext small{font-size:12px;color:var(--g500);display:block;margin-top:5px;line-height:1.65;border-left:2px solid var(--g300);padding-left:8px}
+
+.dlg{background:var(--g50);border:1px solid var(--g200);border-radius:var(--r);padding:.875rem 1rem;margin-bottom:1rem}
+.drow{display:flex;gap:8px;margin-bottom:6px}
+.drow:last-child{margin-bottom:0}
+.dwho{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;min-width:66px;flex-shrink:0;padding-top:3px}
+.dwho.it{color:var(--blue)}
+.dwho.usr{color:var(--purple)}
+.dtxt{font-size:12px;line-height:1.6;color:var(--g700);border-left:2px solid var(--g300);padding-left:8px}
+.dtxt.it{border-color:var(--blue)}
+.dtxt.usr{border-color:var(--purple)}
+
+.opts{display:flex;flex-direction:column;gap:7px}
+.obt{display:flex;align-items:flex-start;gap:10px;width:100%;padding:11px 13px;border:1px solid var(--g200);border-radius:var(--r);background:#fff;cursor:pointer;font-size:13px;line-height:1.55;color:var(--g700);text-align:left;transition:border-color .15s,background .15s;font-family:var(--font)}
+.obt:hover{border-color:var(--blue);background:var(--blue-lt)}
+.obt:active{transform:scale(.99)}
+.okey{font-size:12px;font-weight:700;color:var(--blue);min-width:20px;flex-shrink:0;padding-top:1px;font-family:var(--mono)}
+.obt.correct{background:var(--green-lt);border-color:var(--teal)}
+.obt.correct .okey{color:var(--green)}
+.obt.wrong{background:var(--red-lt);border-color:var(--red)}
+.obt.wrong .okey{color:var(--red)}
+
+.fb{display:none;margin-top:1rem;padding:.875rem 1rem;font-size:13px;line-height:1.7}
+.fb.show{display:block}
+.fb.ok{background:var(--green-lt);border-left:3px solid var(--teal);color:#064e3b;border-radius:0 var(--r) var(--r) 0}
+.fb.no{background:var(--red-lt);border-left:3px solid var(--red);color:#7f1d1d;border-radius:0 var(--r) var(--r) 0}
+.fbh{font-weight:700;font-size:13px;margin-bottom:5px;display:flex;align-items:center;gap:6px}
+.fb-lang{font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;opacity:.6;margin-bottom:6px}
+
+.navrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:1rem}
+.nbtn{flex:1;padding:11px 8px;border-radius:var(--r);border:1px solid var(--g300);background:#fff;color:var(--g700);font-size:13px;font-family:var(--font);font-weight:600;cursor:pointer;transition:all .15s;text-align:center}
+.nbtn:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-lt)}
+.nbtn:disabled{opacity:.3;cursor:default;pointer-events:none}
+.nbtn.pri{background:var(--blue);color:#fff;border-color:var(--blue)}
+.nbtn.pri:hover{background:var(--blue-dk)}
+.nctr{font-family:var(--mono);font-size:11px;color:var(--g400);flex-shrink:0}
+
+.rscreen{display:none;background:#fff;border:1px solid var(--g200);border-radius:var(--rl);padding:1.75rem 1.25rem;text-align:center}
+.rscreen.show{display:block}
+.rcircle{width:110px;height:110px;border-radius:50%;background:var(--blue-lt);border:3px solid var(--blue);display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem}
+.rpct{font-size:34px;font-weight:700;color:var(--blue);font-family:var(--mono)}
+.rgrade{font-size:18px;font-weight:700;margin-bottom:6px}
+.rmsg{font-size:13px;color:var(--g500);line-height:1.65;margin-bottom:1.25rem;max-width:420px;margin-left:auto;margin-right:auto}
+.recap-lbl{font-size:10px;color:var(--g500);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;text-align:left;font-weight:600}
+.recap{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-bottom:1.5rem}
+.rdot{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;font-family:var(--mono)}
+.rdot.ok{background:var(--green-lt);color:var(--green)}
+.rdot.no{background:var(--red-lt);color:var(--red)}
+.rbtn{width:100%;padding:13px;border-radius:var(--r);border:none;background:var(--blue);color:#fff;font-size:14px;font-weight:700;font-family:var(--font);cursor:pointer}
+.rbtn:hover{background:var(--blue-dk)}
+
+.foot{text-align:center;font-size:11px;color:var(--g300);margin-top:2.5rem;padding-bottom:1rem}
+
+@media(max-width:480px){
+  .tb-title{font-size:13px}
+  .tb-right{display:none}
+  .qtext{font-size:13px}
+  .obt{font-size:12px;padding:10px 11px}
+  .qnb{width:29px;height:29px;font-size:11px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="tb-brand">
+    <div class="tb-icon">&#9670;</div>
+    <span class="tb-title">Networking Quiz</span>
+  </div>
+  <div class="tb-right">Grade XI TKJT &nbsp;|&nbsp; 25 Questions<br>English for Vocational Technology</div>
+</div>
+
+<div class="wrap">
+  <div class="pcard">
+    <div class="ptop">
+      <span id="plbl">0 / 25 questions answered</span>
+      <strong id="ppct">0%</strong>
+    </div>
+    <div class="ptrack"><div class="pfill" id="pfill"></div></div>
+    <div class="srow">
+      <div class="sbox"><div class="sval" id="sc" style="color:var(--green)">0</div><div class="slbl">&#10003; Correct</div></div>
+      <div class="sbox"><div class="sval" id="sw" style="color:var(--red)">0</div><div class="slbl">&#10007; Wrong</div></div>
+      <div class="sbox"><div class="sval" id="ss" style="color:var(--blue)">0%</div><div class="slbl">&#9733; Score</div></div>
+    </div>
+  </div>
+
+  <div class="qnav-wrap">
+    <div class="qnav-lbl">Question Navigator</div>
+    <div class="qnav-grid" id="qnav"></div>
+  </div>
+
+  <div id="qbody"></div>
+
+  <div class="rscreen" id="rscreen">
+    <div class="rcircle"><div class="rpct" id="rpct">—</div></div>
+    <div class="rgrade" id="rgrade"></div>
+    <div class="rmsg"   id="rmsg"></div>
+    <div class="recap-lbl">Your answer recap:</div>
+    <div class="recap"  id="recap"></div>
+    <button class="rbtn" onclick="restart()">&#8635;&nbsp; Restart Quiz</button>
+  </div>
+
+  <div class="foot">Practice Quiz &nbsp;·&nbsp; Networking &amp; Internet Basics &nbsp;·&nbsp; Grade XI TKJT &nbsp;·&nbsp; 2025/2026</div>
+</div>
+
+<script>
+const Q = [
+
+/* ── Q1 · Identify device from description ── */
+{
+  sec:"A · Networking Devices", tag:"t-blue", type:"Multiple Choice",
+  q:`An IT coordinator at a school explains to new students: <em>"This device takes the internet signal from the modem and distributes it wirelessly so that all our laptops, tablets, and phones can connect to the internet at the same time without any cables."</em><br>What device is the IT coordinator describing?`,
+  opts:["Modem","Network switch","Ethernet hub","Router","Signal booster"],
+  ans:3,
+  exp:`<strong>Jawaban: D — Router</strong><br>Router adalah perangkat yang menerima koneksi internet dari modem lalu mendistribusikannya ke banyak perangkat sekaligus — baik secara nirkabel (WiFi) maupun melalui kabel Ethernet. Modem bertugas mengubah sinyal dari ISP, sedangkan router bertugas <em>membagi</em> koneksi tersebut ke dalam jaringan lokal. Ini perangkat utama yang ada di rumah, sekolah, dan kantor.`
+},
+
+/* ── Q2 · Technician quote → identify device ── */
+{
+  sec:"A · Networking Devices", tag:"t-blue", type:"Multiple Choice",
+  q:`Rudi, a school network technician, tells his supervisor: <em>"Without this device, our computers simply cannot communicate with the internet service provider. It is the one that converts the digital data from our computers into a signal that can travel through the telephone or cable line."</em><br>Which device is Rudi referring to?`,
+  opts:["Router","Wireless access point","Network switch","Modem","Ethernet repeater"],
+  ans:3,
+  exp:`<strong>Jawaban: D — Modem</strong><br>Modem (Modulator-Demodulator) adalah perangkat yang mengubah sinyal digital dari komputer menjadi sinyal analog yang bisa ditransmisikan melalui kabel telepon atau kabel TV, dan sebaliknya. Tanpa modem, komputer tidak bisa berkomunikasi dengan ISP. Router baru bekerja <em>setelah</em> modem menerima dan mengubah sinyal tersebut.`
+},
+
+/* ── Q3 · True/false about networking equipment ── */
+{
+  sec:"A · Networking Devices", tag:"t-blue", type:"Multiple Choice",
+  q:`Which of the following statements about networking equipment is CORRECT?`,
+  opts:[
+    "A router and a modem are exactly the same device with identical functions",
+    "An Ethernet cable can only be used with desktop computers, not laptops",
+    "A hotspot uses mobile cellular data to share internet with nearby devices",
+    "A WiFi router cannot be connected to a modem at the same time",
+    "WiFi is always faster and more stable than an Ethernet cable connection"
+  ],
+  ans:2,
+  exp:`<strong>Jawaban: C — Hotspot menggunakan data seluler untuk berbagi internet</strong><br>Pernyataan ini benar. Hotspot memungkinkan smartphone berbagi koneksi data selulernya kepada perangkat lain. Pilihan lain salah: modem dan router punya fungsi yang berbeda; laptop modern memiliki port Ethernet; router memang terhubung ke modem; dan Ethernet biasanya lebih stabil dan cepat dibanding WiFi.`
+},
+
+/* ── Q4 · Gap-fill single word ── */
+{
+  sec:"A · Technical Vocabulary", tag:"t-blue", type:"Gap-Fill",
+  q:`"Mr. Budi just moved the router to a more open spot in the classroom. Now every laptop gets a full bar indicator. The internet feels much faster because we all have a _______ from the router."<br>Which word BEST completes the sentence?`,
+  opts:["broken connection","data limit","strong signal","network error","bandwidth block"],
+  ans:2,
+  exp:`<strong>Jawaban: C — strong signal</strong><br><em>Strong signal</em> berarti sinyal yang kuat. Ketika router dipindah ke posisi yang lebih terbuka dan dekat dengan pengguna, sinyal WiFi yang diterima menjadi lebih kuat. Semakin kuat sinyalnya, semakin stabil dan cepat koneksi internetnya. Kebalikannya adalah <em>weak signal</em> (sinyal lemah) yang terjadi saat jauh dari router atau terhalang tembok.`
+},
+
+/* ── Q5 · Gap-fill two words ── */
+{
+  sec:"A · Technical Vocabulary", tag:"t-blue", type:"Gap-Fill",
+  q:`"When the internet in the computer lab suddenly stopped working, the IT team had to _______ the router and modem right away. After checking, they found that the cable between the modem and the wall socket needed to be _______ because it had come loose."<br>Which pair of words BEST completes both blanks?`,
+  opts:[
+    "format — delete",
+    "restart — reconnected",
+    "ignore — upgraded",
+    "purchase — replaced",
+    "disconnect — recharged"
+  ],
+  ans:1,
+  exp:`<strong>Jawaban: B — restart — reconnected</strong><br><em>Restart</em> berarti mematikan lalu menghidupkan kembali perangkat — ini adalah langkah pertama yang paling umum dilakukan saat ada masalah jaringan. <em>Reconnected</em> berarti dihubungkan kembali — tepat digunakan saat kabel yang longgar perlu dipasang ulang dengan benar. Keduanya adalah kosakata teknis standar dalam konteks pemeliharaan jaringan.`
+},
+
+/* ── Q6 · Short dialogue → identify main problem ── */
+{
+  sec:"B · Dialogue Analysis", tag:"t-teal", type:"Reading Dialogue",
+  dlg:[
+    {who:"IT Support",u:0,txt:"Good afternoon, how can I help you today?"},
+    {who:"Maya",u:1,txt:"Hi. I'm in the computer lab. My computer is connected to the network but I cannot open any websites at all."},
+    {who:"IT Support",u:0,txt:"I see. Can the computers sitting next to yours open websites normally?"},
+    {who:"Maya",u:1,txt:"Yes, my classmates' computers are all working perfectly fine."},
+    {who:"IT Support",u:0,txt:"In that case, the issue is most likely with your specific computer's browser settings or network configuration, not the lab's internet connection itself."}
+  ],
+  q:`Based on the dialogue above, what is the MAIN problem?`,
+  opts:[
+    "The school's entire internet connection is down",
+    "The router in the computer lab is broken",
+    "Only Maya's computer has a problem, not the network",
+    "All computers in the lab cannot open any websites",
+    "The WiFi password for the lab has been changed by the admin"
+  ],
+  ans:2,
+  exp:`<strong>Jawaban: C — Hanya komputer Maya yang bermasalah, bukan jaringannya</strong><br>IT Support menggunakan teknik <em>comparison testing</em>: karena komputer-komputer di sekitar Maya berfungsi normal di jaringan yang sama, dapat disimpulkan jaringannya baik-baik saja. Masalahnya ada pada komputer Maya secara spesifik — kemungkinan pada pengaturan browser atau konfigurasi network adapter-nya, bukan pada jaringan atau router lab.`
+},
+
+/* ── Q7 · Long dialogue → which statement is TRUE ── */
+{
+  sec:"B · Dialogue Analysis", tag:"t-teal", type:"Reading Dialogue",
+  dlg:[
+    {who:"Help Desk",u:0,txt:"Good morning, IT Help Desk. What seems to be the problem?"},
+    {who:"User",u:1,txt:"Hi. My laptop shows it is connected to the school WiFi, but the connection drops every time I try to stream a video for class."},
+    {who:"Help Desk",u:0,txt:"How long has this been happening?"},
+    {who:"User",u:1,txt:"Since yesterday afternoon. Regular websites load fine, but videos just will not stream."},
+    {who:"Help Desk",u:0,txt:"I understand. That sounds like a bandwidth issue. Are many students in your area streaming or downloading content at the same time?"},
+    {who:"User",u:1,txt:"Yes, actually — our whole class is watching the same instructional video."},
+    {who:"Help Desk",u:0,txt:"That explains it. When many users stream video simultaneously, they consume all the available bandwidth. Try downloading the video file first and then playing it locally."}
+  ],
+  q:`Which statement is TRUE based on the dialogue above?`,
+  opts:[
+    "The user's laptop has never successfully connected to the school WiFi",
+    "The problem started this morning",
+    "The help desk technician will visit the classroom to fix the laptop in person",
+    "The connection problem is caused by too many students streaming video at the same time",
+    "The user is advised to purchase a new laptop with a faster processor"
+  ],
+  ans:3,
+  exp:`<strong>Jawaban: D — Masalah karena terlalu banyak siswa streaming video bersamaan</strong><br><em>Bandwidth</em> adalah kapasitas maksimum data yang bisa ditransfer dalam satu waktu melalui jaringan. Ketika seluruh kelas streaming video secara bersamaan, bandwidth habis terbagi rata — akibatnya video tidak bisa dimuat oleh siapapun. IT Support menyarankan mengunduh (download) video lebih dulu karena proses streaming membutuhkan koneksi yang terus-menerus stabil.`
+},
+
+/* ── Q8 · IT Support quote → identify FIRST step ── */
+{
+  sec:"B · Dialogue Analysis", tag:"t-teal", type:"Reading Dialogue",
+  dlg:[
+    {who:"IT Support",u:0,txt:"OK, so your internet connection is running very slowly. Here is what I want you to try: first, disconnect from the WiFi network and then reconnect. If it is still slow after that, move your laptop closer to the router. And if the problem continues, connect using an Ethernet cable if one is available at your desk."}
+  ],
+  q:`According to the IT support, what is the FIRST step the user should take?`,
+  opts:[
+    "Move the laptop closer to the WiFi router",
+    "Connect the laptop using an Ethernet cable",
+    "Shut down the laptop and restart it",
+    "Disconnect from the WiFi network and then reconnect",
+    "Contact the internet service provider directly"
+  ],
+  ans:3,
+  exp:`<strong>Jawaban: D — Putuskan koneksi WiFi lalu hubungkan kembali</strong><br>IT Support memberikan instruksi berurutan menggunakan kata penanda urutan: <em>first</em> (pertama) = disconnect dan reconnect WiFi. Kata <em>first</em> secara eksplisit menandakan ini adalah langkah pertama dalam urutan. Teknik ini disebut <em>connection reset</em> — sederhana dan sering berhasil menyegarkan koneksi yang lambat tanpa perlu langkah yang lebih kompleks.`
+},
+
+/* ── Q9 · Choose correct opening expression (IT Support) ── */
+{
+  sec:"B · Professional Expressions", tag:"t-teal", type:"Appropriate Expression",
+  q:`Hasan is an IT support officer at a vocational school. A student approaches his desk and says that her laptop cannot connect to the internet. Which expression should Hasan use to START the conversation in the most professional way?`,
+  opts:[
+    `"Not my problem. Go and ask your teacher about it."`,
+    `"The internet is working fine on my end. Your laptop must be broken."`,
+    `"Wait outside — I am in an important meeting right now."`,
+    `"Good morning! What seems to be the problem today? I am here to help you."`,
+    `"Just restart your laptop. That always fixes everything."`
+  ],
+  ans:3,
+  exp:`<strong>Jawaban: D — Salam ramah + pertanyaan terbuka + pernyataan kesediaan membantu</strong><br>Respons profesional IT Support harus mengandung tiga unsur: (1) salam yang ramah untuk membuat pengguna nyaman; (2) pertanyaan terbuka ("What seems to be the problem?") agar pengguna bisa menjelaskan masalahnya; (3) pernyataan kesediaan membantu. Pilihan D memenuhi ketiga unsur ini. Pilihan lain menunjukkan sikap defensif, tidak sopan, atau memberi asumsi sebelum mendengarkan masalah.`
+},
+
+/* ── Q10 · Choose correct problem-reporting expression (user) ── */
+{
+  sec:"B · Professional Expressions", tag:"t-teal", type:"Appropriate Expression",
+  q:`Sinta is a student who needs to report an internet problem to the IT technician. Her laptop is connected to the WiFi network, but every time she opens a web browser it shows a <em>"DNS_PROBE_FINISHED_NXDOMAIN"</em> error and no pages load. Which expression is the MOST appropriate for Sinta to use?`,
+  opts:[
+    `"The internet is completely dead. Absolutely everything is broken."`,
+    `"I have no idea what happened — my computer just hates me today."`,
+    `"Excuse me, I have a problem. My laptop is connected to WiFi, but every time I open a browser it shows a DNS error and no pages will load."`,
+    `"Fix my laptop immediately — I have an assignment due in ten minutes!"`,
+    `"The whole network is not working. It must be your fault."`
+  ],
+  ans:2,
+  exp:`<strong>Jawaban: C — Ekspresi yang sopan, jelas, dan informatif</strong><br>Saat melaporkan masalah teknis, gunakan bahasa yang: sopan ("Excuse me"), deskriptif (jelaskan apa yang terjadi), dan spesifik (sebutkan gejala seperti "DNS error" dan "no pages will load"). Informasi yang spesifik membantu IT Support mendiagnosis masalah jauh lebih cepat. Pilihan lain terlalu emosional, tidak informatif, atau bersikap menyalahkan tanpa bukti.`
+},
+
+/* ── Q11 · Complete the technical instruction ── */
+{
+  sec:"B · Professional Expressions", tag:"t-teal", type:"Appropriate Expression",
+  q:`An IT technician is helping a user over the phone and wants to guide them to open the network settings on their computer. Complete the instruction below:<br><em>"_______ the Start menu, then select Settings, and click on Network and Internet to check your connection status."</em><br>Which expression BEST completes the instruction?`,
+  opts:[
+    "Please destroy",
+    "You must avoid",
+    "First, open",
+    "Try to break",
+    "Quickly delete"
+  ],
+  ans:2,
+  exp:`<strong>Jawaban: C — "First, open"</strong><br>Dalam memberikan instruksi teknis, gunakan kata kerja perintah (<em>imperative verb</em>) yang jelas dan langsung. "First, open the Start menu" adalah frasa pembuka instruksi yang natural dan profesional dalam Bahasa Inggris. Kata <em>first</em> juga menandakan ini adalah langkah pertama dalam urutan. Pilihan lain menggunakan kata kerja yang tidak masuk akal dalam konteks teknis (destroy, break, delete, avoid).`
+},
+
+/* ── Q12 · Correct order of troubleshooting steps ── */
+{
+  sec:"C · Troubleshooting Steps", tag:"t-purple", type:"Sequencing",
+  q:`A student cannot access the internet even though his laptop shows it is connected to the WiFi. Read the following troubleshooting steps:<br>
+<small>
+(i) Open a web browser and try loading a website to confirm the problem<br>
+(ii) Right-click the WiFi icon on the taskbar and select "Troubleshoot Problems"<br>
+(iii) Check whether any error message appears in the browser<br>
+(iv) Restart the browser and try loading a different website<br>
+(v) If nothing works, report to IT Support and note the exact error message shown
+</small><br>What is the CORRECT order of these troubleshooting steps?`,
+  opts:[
+    "(i) → (ii) → (iii) → (iv) → (v)",
+    "(iii) → (i) → (iv) → (ii) → (v)",
+    "(ii) → (iii) → (iv) → (i) → (v)",
+    "(v) → (iv) → (iii) → (ii) → (i)",
+    "(iv) → (i) → (iii) → (ii) → (v)"
+  ],
+  ans:1,
+  exp:`<strong>Jawaban: B — (iii) → (i) → (iv) → (ii) → (v)</strong><br>Urutan yang logis: (iii) periksa pesan error di browser untuk mengetahui jenis masalah → (i) coba buka website untuk konfirmasi masalah → (iv) restart browser dan coba halaman lain (solusi mudah dulu) → (ii) gunakan troubleshooter Windows jika masih bermasalah → (v) laporkan ke IT Support jika semua langkah gagal. Prinsip dasar troubleshooting: selalu mulai dari langkah yang paling sederhana dan tidak merusak.`
+},
+
+/* ── Q13 · Reorder conversation lines ── */
+{
+  sec:"C · Troubleshooting Steps", tag:"t-purple", type:"Sequencing",
+  q:`The following lines from a troubleshooting conversation are in the WRONG order:<br>
+<small>
+<strong>(P)</strong> "Thank you so much! I really appreciate your help. Have a great day!"<br>
+<strong>(Q)</strong> "IT Support, good afternoon. How may I help you?"<br>
+<strong>(R)</strong> "Please try forgetting the WiFi network first, then reconnect using the correct password."<br>
+<strong>(S)</strong> "It is working now! I can connect successfully!"<br>
+<strong>(T)</strong> "Hi, I keep getting an 'incorrect password' error every time I try to join the school WiFi."
+</small><br>What is the CORRECT order of the conversation?`,
+  opts:[
+    "T → Q → R → S → P",
+    "Q → R → T → S → P",
+    "Q → T → R → S → P",
+    "R → Q → T → P → S",
+    "S → Q → T → R → P"
+  ],
+  ans:2,
+  exp:`<strong>Jawaban: C — Q → T → R → S → P</strong><br>Alur percakapan IT Support yang benar selalu mengikuti pola: (Q) IT Support membuka percakapan dengan salam profesional → (T) pengguna menjelaskan masalahnya → (R) IT Support memberikan instruksi solusi → (S) pengguna mengonfirmasi masalah sudah teratasi → (P) IT Support menutup percakapan secara profesional. Pola ini memastikan komunikasi yang terstruktur dan efektif.`
+},
+
+/* ── Q14 · Scenario: which action should you take FIRST ── */
+{
+  sec:"C · Diagnosis & Solutions", tag:"t-purple", type:"Scenario",
+  q:`<strong>Scenario:</strong> A student reports to IT support that his laptop displays a <em>"Limited Access"</em> message after connecting to the school WiFi. He can see the network name and his laptop shows it is connected, but he cannot access any websites or the internet.<br><br>As an IT support officer, which action should you take FIRST to diagnose this problem most effectively?`,
+  opts:[
+    "Immediately replace all the network cables in the computer lab",
+    "Ask the student to go and buy a new laptop",
+    "Reset the school WiFi password for all users right away",
+    "Ask whether other students in the same area are experiencing a similar problem",
+    "Shut down the entire school server and restart everything from scratch"
+  ],
+  ans:3,
+  exp:`<strong>Jawaban: D — Tanyakan apakah siswa lain di area yang sama juga bermasalah</strong><br>Langkah pertama yang paling efektif adalah mengumpulkan informasi: apakah masalah hanya terjadi pada satu perangkat atau banyak perangkat? Jika siswa lain juga bermasalah → kemungkinan ada masalah pada router atau jaringan. Jika hanya laptop ini → masalah ada pada perangkat atau pengaturan siswa tersebut. Informasi ini menentukan arah diagnosis selanjutnya tanpa mengambil tindakan yang tidak perlu dan berpotensi merusak.`
+},
+
+/* ── Q15 · Scenario: most likely cause ── */
+{
+  sec:"C · Diagnosis & Solutions", tag:"t-purple", type:"Scenario",
+  q:`<strong>Scenario:</strong> During an online class, Rina's Google Meet video keeps freezing and her voice is choppy. However, she can still send messages on WhatsApp and load simple web pages without any problem.<br><br>Based on this scenario, what is the MOST LIKELY cause of Rina's problem?`,
+  opts:[
+    "Rina's laptop is infected with a virus that is blocking all internet access",
+    "The Google Meet application is not compatible with Rina's operating system",
+    "Rina's internet connection is not fast enough to handle high-quality video streaming",
+    "The school's WiFi router has completely stopped working for all users",
+    "Rina's laptop webcam is physically broken and needs replacement"
+  ],
+  ans:2,
+  exp:`<strong>Jawaban: C — Koneksi internet tidak cukup cepat untuk streaming video beresolusi tinggi</strong><br>Petunjuk penting: WhatsApp dan halaman web sederhana masih berfungsi → ada koneksi internet, tapi kapasitasnya terbatas. Video call beresolusi tinggi membutuhkan bandwidth yang jauh lebih besar dibanding pesan teks atau halaman web statis. Ini menunjukkan koneksi terlalu lambat untuk menangani data video secara <em>real-time</em>, bukan kerusakan total atau masalah hardware kamera.`
+},
+
+/* ── Q16 · Scenario: most logical troubleshooting order ── */
+{
+  sec:"C · Diagnosis & Solutions", tag:"t-purple", type:"Scenario",
+  q:`<strong>Scenario:</strong> Farhan's laptop is connected to the school WiFi, but all web pages show the message <em>"This site can't be reached."</em> His classmates sitting next to him can browse the internet normally using the same WiFi network.<br><br>Which troubleshooting ORDER would be the MOST LOGICAL and EFFICIENT for Farhan's situation?`,
+  opts:[
+    "Buy a new laptop → transfer to a different school → contact the ISP",
+    "Reinstall Windows → restart the router → replace the network cable",
+    "Flush the DNS cache and reset TCP/IP → restart the browser → forget the network and reconnect",
+    "Disable the antivirus → format the hard drive → reinstall the browser",
+    "Call the ISP directly → reset the router → buy a new modem"
+  ],
+  ans:2,
+  exp:`<strong>Jawaban: C — Flush DNS → restart browser → forget dan reconnect</strong><br>Karena teman-temannya bisa browsing normal di WiFi yang sama, masalah pasti ada di konfigurasi internal laptop Farhan. Urutan yang tepat: (1) <em>flush DNS</em> — menghapus cache DNS yang mungkin korup, ini sering langsung menyelesaikan pesan "can't be reached"; (2) restart browser — solusi sederhana tanpa risiko; (3) forget dan reconnect — menyegarkan koneksi WiFi. Prinsip: mulai dari solusi paling tidak invasif terlebih dahulu.`
+},
+
+/* ── Q17 · Identify characteristics of a connection type ── */
+{
+  sec:"A · Networking Devices", tag:"t-blue", type:"Characteristics",
+  q:`Look at the following list of characteristics:<br>
+<small>
+(1) Does not require a physical cable to connect a device to the network<br>
+(2) Signal quality can be reduced by thick walls and distance from the access point<br>
+(3) Allows users to move around freely while staying connected to the internet<br>
+(4) Most suitable for portable devices such as smartphones and laptops<br>
+(5) Requires an RJ-45 cable to establish a network connection
+</small><br>Which characteristics belong to a WiFi connection ONLY (and NOT to Ethernet)?`,
+  opts:[
+    "(1), (2), (3), and (4)",
+    "(2), (3), and (5)",
+    "(1), (3), and (5)",
+    "(2), (4), and (5)",
+    "(1), (2), and (5)"
+  ],
+  ans:0,
+  exp:`<strong>Jawaban: A — (1), (2), (3), dan (4)</strong><br>Karakteristik eksklusif WiFi: (1) tidak perlu kabel fisik; (2) sinyal terpengaruh tembok dan jarak; (3) mendukung mobilitas pengguna; (4) cocok untuk perangkat bergerak. Karakteristik (5) yaitu kabel RJ-45 adalah ciri khas Ethernet, bukan WiFi. Ethernet justru sebaliknya: selalu butuh kabel, tidak terpengaruh jarak atau tembok, tidak mendukung mobilitas, dan umumnya lebih cepat serta stabil.`
+},
+
+/* ── Q18 · Two situations → choose correct combination ── */
+{
+  sec:"A · Networking Devices", tag:"t-blue", type:"Combined Situations",
+  q:`<strong>Situation A:</strong> SMK Cendekia wants to provide internet access in its meeting room, which has no LAN wall socket. They already have an internet connection from a modem in the server room and need to broadcast that signal wirelessly to the meeting room.<br><br><strong>Situation B:</strong> Dito is working on his final project and needs an ultra-stable internet connection. He is worried about WiFi dropping out and wants the most reliable connection possible for his laptop.<br><br>Which combination of solutions is MOST appropriate?`,
+  opts:[
+    "Situation A → New modem | Situation B → Mobile hotspot",
+    "Situation A → Router or wireless access point | Situation B → Ethernet cable",
+    "Situation A → Mobile hotspot | Situation B → Router",
+    "Situation A → Ethernet cable | Situation B → WiFi antenna",
+    "Situation A → Network switch | Situation B → New modem"
+  ],
+  ans:1,
+  exp:`<strong>Jawaban: B — Router/Access point untuk A, Kabel Ethernet untuk B</strong><br>Situasi A: sudah ada koneksi internet (modem), tinggal disebarkan secara nirkabel ke ruang rapat — solusinya adalah memasang router atau <em>wireless access point</em> yang terhubung ke modem. Situasi B: Dito membutuhkan koneksi paling stabil untuk pekerjaan kritis — kabel Ethernet adalah jawabannya karena tidak terpengaruh interferensi nirkabel, lebih cepat, dan tidak akan tiba-tiba terputus.`
+},
+
+/* ── Q19 · Scenario: most professional response (upset user) ── */
+{
+  sec:"B · Professional Expressions", tag:"t-teal", type:"Appropriate Expression",
+  q:`<strong>Scenario:</strong> A class teacher rushes into the IT room looking panicked and says: <em>"The internet in my classroom is completely down! My students are in the middle of an online exam right now and time is running out! Please fix this immediately!"</em><br><br>Which response from the IT support officer is the MOST professional and effective?`,
+  opts:[
+    `"This is not our fault. Your classroom router is probably just old."`,
+    `"We are very busy right now. Please try restarting the router yourself."`,
+    `"Everyone is having problems today. You just need to be patient."`,
+    `"I understand how urgent this is. Please let me come with you to the classroom right now and I will sort it out immediately."`,
+    `"You need to get approval from the principal first before we can take any action."`
+  ],
+  ans:3,
+  exp:`<strong>Jawaban: D — Respons empatik, responsif, dan berorientasi solusi</strong><br>Dalam situasi darurat, IT Support profesional harus: (1) mengakui urgensi situasi dengan empati ("I understand how urgent this is"); (2) mengambil tindakan segera dan konkret (langsung ikut ke kelas); (3) tidak membuang waktu dengan menyalahkan, meminta prosedur yang tidak perlu, atau meminta pengguna menunggu. Saat pengguna dalam tekanan tinggi, respons cepat dan empatik jauh lebih berharga daripada penjelasan panjang.`
+},
+
+/* ── Q20 · Lab scenario → most logical diagnosis strategy ── */
+{
+  sec:"C · Diagnosis & Solutions", tag:"t-purple", type:"Lab Scenario",
+  q:`<strong>Scenario:</strong> In a computer lab with 24 units, 8 computers suddenly lose internet access. The other 16 computers are still working normally. After inspecting the room, you notice that all 8 affected computers are located at the same row of desks and are connected through the same network cable branch.<br><br>As an IT technician, which diagnosis strategy is the MOST LOGICAL first step?`,
+  opts:[
+    "Replace all 24 computers in the lab with brand new units",
+    "Shut down the entire school network and restart everything from scratch",
+    "Check the switch or hub that is connecting those 8 computers, as it may be faulty",
+    "Call the ISP immediately to request additional bandwidth",
+    "Send all students home because the lab is temporarily unusable"
+  ],
+  ans:2,
+  exp:`<strong>Jawaban: C — Periksa switch/hub yang menghubungkan ke-8 komputer tersebut</strong><br>Pola masalah ini sangat spesifik: hanya komputer di satu area yang terhubung ke cabang kabel yang sama. Karena 16 komputer lain baik-baik saja, masalahnya bukan pada internet secara keseluruhan melainkan pada perangkat jaringan lokal (switch/hub) atau kabel yang melayani ke-8 komputer tersebut. Mendiagnosis berdasarkan pola geografis dan koneksi fisik adalah keterampilan kunci seorang teknisi jaringan.`
+},
+
+/* ── Q21 · Dialogue → identify TWO causes ── */
+{
+  sec:"B · Dialogue Analysis", tag:"t-teal", type:"Reading Dialogue",
+  dlg:[
+    {who:"User",u:1,txt:"Hi, my connection keeps dropping every few minutes right in the middle of my online exam."},
+    {who:"IT Support",u:0,txt:"I see. Where exactly are you sitting in the exam hall?"},
+    {who:"User",u:1,txt:"I am at the very back row, quite far from the WiFi router."},
+    {who:"IT Support",u:0,txt:"And have you been running any downloads or updates on your laptop during the exam?"},
+    {who:"User",u:1,txt:"Actually, yes — my antivirus software started updating itself automatically."},
+    {who:"IT Support",u:0,txt:"There are two factors working against you right now: your position is too far from the router, which weakens your signal, and the automatic antivirus update is consuming your available bandwidth at a very critical moment."}
+  ],
+  q:`Based on the dialogue, what are the TWO causes of the student's dropping connection?`,
+  opts:[
+    "The router is broken and the WiFi password is incorrect",
+    "The ISP has suspended service and the laptop is too old",
+    "Too many downloads and a damaged Ethernet cable",
+    "The WiFi is switched off and the modem is unplugged",
+    "Sitting too far from the router (weak signal) AND the automatic antivirus update consuming bandwidth"
+  ],
+  ans:4,
+  exp:`<strong>Jawaban: E — Sinyal lemah karena jauh dari router + antivirus update otomatis menghabiskan bandwidth</strong><br>IT Support secara eksplisit menyebutkan dua penyebab: (1) posisi jauh dari router → sinyal WiFi melemah → koneksi tidak stabil; (2) antivirus update otomatis saat ujian → bandwidth dikonsumsi proses background. Pelajaran penting: selalu matikan pembaruan otomatis (<em>auto-update</em>) dan cari posisi sedekat mungkin ke router saat mengikuti ujian online yang kritis.`
+},
+
+/* ── Q22 · Short dialogue → what can we conclude ── */
+{
+  sec:"B · Dialogue Analysis", tag:"t-teal", type:"Reading Dialogue",
+  dlg:[
+    {who:"IT Support",u:0,txt:"Let me confirm what you told me: your tablet and your phone both connect to the school WiFi and can browse the internet without any issues, but your laptop connects to the WiFi and then shows 'No Internet Access.' Is that correct?"},
+    {who:"User",u:1,txt:"Yes, exactly. The laptop connects to WiFi but there is no actual internet."},
+    {who:"IT Support",u:0,txt:"That means the WiFi network itself is working perfectly. The problem is isolated to your laptop — most likely its network adapter driver or IP configuration settings."}
+  ],
+  q:`What can we CONCLUDE from this troubleshooting dialogue?`,
+  opts:[
+    "The school's entire WiFi network is currently offline",
+    "The tablet, phone, and laptop all share the same connection problem",
+    "The internet service provider has suspended the school's service",
+    "The problem lies in the school's main internet connection",
+    "The problem is specifically in the laptop's network adapter driver or IP settings, not in the WiFi network"
+  ],
+  ans:4,
+  exp:`<strong>Jawaban: E — Masalah spesifik pada driver atau IP settings laptop, bukan pada jaringan WiFi</strong><br>IT Support sudah melakukan <em>isolation test</em> yang sangat efektif: tablet dan HP berfungsi normal di WiFi yang sama → jaringan baik. Laptop bisa terhubung ke WiFi tapi tidak bisa internet → masalahnya bukan di jaringan tapi di konfigurasi internal laptop, kemungkinan driver network adapter bermasalah atau pengaturan IP yang tidak tepat (misalnya konflik IP atau DNS yang salah).`
+},
+
+/* ── Q23 · Match problem and solution → find INCORRECT pair ── */
+{
+  sec:"C · Diagnosis & Solutions", tag:"t-purple", type:"Problem-Solution Matching",
+  q:`Match the following problems and solutions. Which pair is INCORRECT — where the solution does NOT logically match the problem?`,
+  opts:[
+    `Problem: "Connected to WiFi but no internet" → Solution: "Flush the DNS cache and restart the router"`,
+    `Problem: "Cannot find the school WiFi network in the list" → Solution: "Make sure WiFi is enabled and refresh the available networks list"`,
+    `Problem: "Internet is extremely slow when many users are online" → Solution: "Use an Ethernet cable or reduce the number of connected devices"`,
+    `Problem: "WiFi password keeps showing as incorrect" → Solution: "Check if Caps Lock is on, retype carefully, or ask IT admin for the updated password"`,
+    `Problem: "Internet connection cuts out during heavy rain" → Solution: "Change the desktop wallpaper on your laptop to a brighter image"`
+  ],
+  ans:4,
+  exp:`<strong>Jawaban: E — Pasangan yang salah</strong><br>Mengganti wallpaper desktop tidak ada hubungannya sama sekali dengan koneksi internet yang terputus saat hujan lebat. Masalah tersebut kemungkinan disebabkan gangguan sinyal pada infrastruktur ISP akibat cuaca, atau interferensi pada transmisi nirkabel — solusi yang tepat adalah menghubungi ISP, menggunakan kabel Ethernet, atau menunggu cuaca membaik. Pasangan A, B, C, dan D semuanya logis dan relevan dengan masalahnya masing-masing.`
+},
+
+/* ── Q24 · Identify clearly inappropriate troubleshooting step ── */
+{
+  sec:"C · Troubleshooting Steps", tag:"t-purple", type:"Identify Wrong Step",
+  q:`A student's laptop cannot connect to the school WiFi network. An IT support officer provides the following troubleshooting guide:<br>
+<small>
+Step 1: Check that the WiFi toggle is switched ON in the laptop settings<br>
+Step 2: Make sure that airplane mode is turned OFF<br>
+Step 3: Look for "SMK-NET" in the list of available WiFi networks<br>
+Step 4: Delete all files from the Documents folder to free up storage memory<br>
+Step 5: Enter the correct WiFi password carefully and click Connect
+</small><br>Which step is CLEARLY INAPPROPRIATE for this situation?`,
+  opts:[
+    "Step 1","Step 2","Step 3","Step 4","Step 5"
+  ],
+  ans:3,
+  exp:`<strong>Jawaban: D — Step 4: Menghapus file dari folder Documents</strong><br>Menghapus file dari folder Documents sama sekali tidak berkaitan dengan koneksi WiFi. Masalah koneksi WiFi berhubungan dengan pengaturan jaringan — bukan dengan kapasitas penyimpanan atau isi folder. Langkah ini tidak hanya tidak relevan, tetapi juga berbahaya karena dapat menghapus data penting siswa secara permanen. Langkah 1, 2, 3, dan 5 semuanya relevan dan merupakan prosedur standar troubleshooting WiFi.`
+},
+
+/* ── Q25 · Complex scenario → most effective combination of solutions ── */
+{
+  sec:"C · Diagnosis & Solutions", tag:"t-purple", type:"Complex Scenario",
+  q:`<strong>Scenario:</strong> During an online exam, Nadia's laptop displays a <em>"Limited Access"</em> warning on her WiFi connection. She has already tried turning WiFi off and on again, but the problem persists. Her exam has been running for 20 minutes and she still has 70 minutes left. There is an Ethernet cable available at the desk next to her.<br><br>Which combination of solutions would be the MOST EFFECTIVE and EFFICIENT for Nadia's situation?`,
+  opts:[
+    "Purchase a new router and reinstall the Windows operating system",
+    "Ask all other students to turn off their WiFi so Nadia gets all the bandwidth",
+    "Wait until the exam finishes and then contact IT Support",
+    "Immediately plug in the available Ethernet cable and simultaneously ask IT Support to check the laptop's IP settings",
+    "Keep restarting the laptop repeatedly until the problem resolves itself"
+  ],
+  ans:3,
+  exp:`<strong>Jawaban: D — Colok Ethernet langsung + minta IT Support periksa IP settings</strong><br>Ini adalah solusi paling cerdas dalam situasi darurat ujian: (1) menggunakan kabel Ethernet yang tersedia memberikan koneksi stabil <em>segera</em> sehingga Nadia bisa melanjutkan ujian — ini adalah prioritas utama; (2) meminta IT Support memeriksa pengaturan IP laptop menyelesaikan akar masalah agar tidak berulang di masa depan. Prinsip emas: dalam situasi kritis dengan batas waktu, prioritaskan solusi yang paling cepat berhasil dulu, baru selesaikan akar masalahnya.`
+}
+
+]; /* end Q */
+
+/* ── STATE ── */
+let cur=0,corr=0,wrng=0,ans=new Array(Q.length).fill(null);
+
+/* ── BUILD NAV ── */
+function buildNav(){
+  const el=document.getElementById('qnav');
+  el.innerHTML='';
+  Q.forEach((_,i)=>{
+    const b=document.createElement('button');
+    b.className='qnb'+(i===cur?' cur':ans[i]===true?' ok':ans[i]===false?' no':'');
+    b.textContent=i+1;
+    b.setAttribute('aria-label','Question '+(i+1));
+    b.onclick=()=>{cur=i;render();};
+    el.appendChild(b);
+  });
+}
+
+/* ── RENDER ── */
+function render(){
+  const q=Q[cur], done=ans[cur]!==null;
+
+  let dlgHtml='';
+  if(q.dlg){
+    dlgHtml='<div class="dlg">';
+    q.dlg.forEach(d=>{
+      const c=d.u?'usr':'it';
+      dlgHtml+=`<div class="drow"><div class="dwho ${c}">${d.who}</div><div class="dtxt ${c}">${d.txt}</div></div>`;
+    });
+    dlgHtml+='</div>';
+  }
+
+  let opHtml='<div class="opts">';
+  q.opts.forEach((o,i)=>{
+    let cl='obt';
+    if(done){if(i===q.ans)cl+=' correct';else if(i===q._ch)cl+=' wrong';}
+    opHtml+=`<button class="${cl}" onclick="pick(${i})"><span class="okey">${String.fromCharCode(65+i)}.</span><span>${o}</span></button>`;
+  });
+  opHtml+='</div>';
+
+  let fbHtml='';
+  if(done){
+    const ok=ans[cur];
+    fbHtml=`<div class="fb ${ok?'ok':'no'} show">
+      <div class="fbh">${ok?'&#10004; Correct!':'&#10008; Not quite right.'}</div>
+      <div class="fb-lang">Penjelasan (Bahasa Indonesia)</div>
+      ${q.exp}
+    </div>`;
+  }
+
+  const prev=cur>0
+    ?`<button class="nbtn" onclick="cur--;render()">&#8592; Previous</button>`
+    :`<button class="nbtn" disabled>&#8592; Previous</button>`;
+  const next=cur<Q.length-1
+    ?`<button class="nbtn pri" onclick="cur++;render()">Next &#8594;</button>`
+    :`<button class="nbtn pri" onclick="showResult()">&#9733; See Results</button>`;
+
+  document.getElementById('qbody').innerHTML=`
+    <div class="qcard${done?' locked':''}">
+      <div class="stag ${q.tag}">${q.sec}</div>
+      <div class="qmeta">
+        <span class="qnum">Question ${cur+1} / ${Q.length}</span>
+        <span class="qtype">${q.type}</span>
+      </div>
+      <div class="qtext">${q.q}</div>
+      ${dlgHtml}${opHtml}${fbHtml}
+    </div>
+    <div class="navrow">${prev}<span class="nctr">${cur+1} / ${Q.length}</span>${next}</div>`;
+
+  updateStats();buildNav();
+}
+
+/* ── PICK ── */
+function pick(i){
+  if(ans[cur]!==null)return;
+  Q[cur]._ch=i;
+  const ok=(i===Q[cur].ans);
+  ans[cur]=ok;
+  if(ok)corr++;else wrng++;
+  render();
+}
+
+/* ── STATS ── */
+function updateStats(){
+  const done=ans.filter(a=>a!==null).length;
+  document.getElementById('sc').textContent=corr;
+  document.getElementById('sw').textContent=wrng;
+  document.getElementById('ss').textContent=done?Math.round(corr/done*100)+'%':'0%';
+  document.getElementById('pfill').style.width=Math.round(done/Q.length*100)+'%';
+  document.getElementById('plbl').textContent=done+' / '+Q.length+' questions answered';
+  document.getElementById('ppct').textContent=Math.round(done/Q.length*100)+'%';
+}
+
+/* ── RESULT ── */
+function showResult(){
+  const pct=Math.round(corr/Q.length*100);
+  let grade,msg;
+  if(pct>=90){grade='A — Excellent';msg='Luar biasa! Kamu menguasai seluruh materi Networking & Internet Basics dengan sangat baik. Siap untuk ujian!';}
+  else if(pct>=75){grade='B — Good';msg='Bagus! Kamu sudah memahami sebagian besar materi. Tinjau kembali soal yang salah untuk memperkuat pemahamanmu.';}
+  else if(pct>=60){grade='C — Fair';msg='Lumayan! Masih ada beberapa konsep yang perlu dipelajari ulang, terutama tentang troubleshooting dan karakteristik perangkat jaringan.';}
+  else{grade='D — Keep Studying';msg='Jangan menyerah! Pelajari kembali materi dasar tentang fungsi modem, router, WiFi, Ethernet, dan langkah-langkah troubleshooting. Kamu pasti bisa!';}
+
+  document.getElementById('qbody').style.display='none';
+  const rs=document.getElementById('rscreen');
+  rs.classList.add('show');
+  document.getElementById('rpct').textContent=pct+'%';
+  document.getElementById('rgrade').textContent=grade;
+  document.getElementById('rmsg').textContent=`You answered ${corr} correctly and ${wrng} incorrectly out of ${Q.length} questions. ${msg}`;
+  document.getElementById('recap').innerHTML=ans.map((a,i)=>
+    `<div class="rdot ${a?'ok':'no'}" title="Q${i+1}: ${a?'Correct':'Wrong'}">${i+1}</div>`
+  ).join('');
+}
+
+/* ── RESTART ── */
+function restart(){
+  cur=0;corr=0;wrng=0;
+  ans=new Array(Q.length).fill(null);
+  Q.forEach(q=>{delete q._ch;});
+  document.getElementById('qbody').style.display='';
+  document.getElementById('rscreen').classList.remove('show');
+  updateStats();buildNav();render();
+}
+
+buildNav();render();
+</script>
+</body>
+</html>
